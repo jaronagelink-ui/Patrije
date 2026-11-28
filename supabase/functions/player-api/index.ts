@@ -227,7 +227,31 @@ async function canAccessAffaire(affaireId: string): Promise<boolean> {
         return jsonResponse(data?.entities ?? null);
       }
 
+case "get_chronicles": {
+  const { data, error } = await supabase
+    .from("entities")
+    .select("id, name, type, subtitle, sort_order")
+    .eq("type", "kroniek")
+    .order("sort_order", {
+      ascending: true,
+      nullsFirst: false,
+    });
 
+  if (error) throw error;
+
+  const accessible = await Promise.all(
+    (data ?? []).map(async (entity) => ({
+      entity,
+      allowed: await canAccessEntity(entity.id),
+    }))
+  );
+
+  return jsonResponse(
+    accessible
+      .filter(({ allowed }) => allowed)
+      .map(({ entity }) => entity)
+  );
+}
 case "get_entities": {
   const { data: entities, error } = await supabase
     .from("entities")
@@ -731,6 +755,33 @@ case "add_player_affaire": {
         if (error) throw error;
         return jsonResponse(data);
       }
+
+case "get_chronicles": {
+  const { data, error } = await supabase
+    .from("entities")
+    .select("id, name, type, subtitle, sort_order")
+    .eq("type", "kroniek")
+    .order("sort_order", {
+      ascending: true,
+      nullsFirst: false,
+    });
+
+  if (error) throw error;
+
+  const accessible = await Promise.all(
+    (data ?? []).map(async (entity) => ({
+      entity,
+      allowed: await canAccessEntity(entity.id),
+    }))
+  );
+
+  return jsonResponse(
+    accessible
+      .filter(({ allowed }) => allowed)
+      .map(({ entity }) => entity)
+  );
+}
+
 
       default:
         return jsonResponse({ error: "Onbekende actie" }, 400);

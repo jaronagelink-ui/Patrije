@@ -224,19 +224,8 @@ export async function getAdminEntities(sessionToken) {
 
 
 export async function getChronicles(sessionToken) {
-  const { data, error } = await supabase.functions.invoke('admin-api', {
-    body: {
-      action: 'get_chronicles',
-      sessionToken,
-    },
-  })
-
-  if (error) throw error
-  if (data?.error) throw new Error(data.error)
-
-  return data || []
+  return callPlayerApi(sessionToken, 'get_chronicles')
 }
-
 
 
 export async function getAdminPlayers(sessionToken) {

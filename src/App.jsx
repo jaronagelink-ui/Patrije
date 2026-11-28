@@ -297,18 +297,29 @@ useEffect(() => {
   }, [])
 
 useEffect(() => {
-  if (!isAdminRoute || isAdminSessionChecking || !adminSessionToken) {
+  if (!currentPlayer || !accessToken) {
+    setChronicles([])
     return
   }
 
-  getChronicles(adminSessionToken)
+  const sessionToken = sessionStorage.getItem(
+    `res-politica-session:${accessToken}`
+  )
+
+  if (!sessionToken) {
+    setChronicles([])
+    return
+  }
+
+  getChronicles(sessionToken)
     .then(data => {
       setChronicles(data)
     })
     .catch(error => {
       console.error('Fout bij laden kronieken:', error)
+      setChronicles([])
     })
-}, [refreshVersion, isAdminRoute, isAdminSessionChecking, adminSessionToken])
+}, [refreshVersion, currentPlayer, accessToken])
 
 
 
