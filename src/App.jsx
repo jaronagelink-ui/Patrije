@@ -904,17 +904,23 @@ const handleCreateAffaire = async () => {
     }
 
 
-    return (
-      <button
-        key={index}
-        className={`affaire-entity-link ${entityRow?.viewed_at ? '' : 'unseen'
-          }`}
-        type="button"
-        onClick={() => openEntity(entity)}
-      >
-        {part}
-      </button>
-    )
+return (
+  <span
+    key={index}
+    className={`affaire-entity-link ${entityRow?.viewed_at ? '' : 'unseen'}`}
+    role="button"
+    tabIndex={0}
+    onClick={() => openEntity(entity)}
+    onKeyDown={(event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        openEntity(entity)
+      }
+    }}
+  >
+    {part}
+  </span>
+)
   })
 }
 
