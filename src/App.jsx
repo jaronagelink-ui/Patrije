@@ -74,6 +74,8 @@ function OrnamentalDivider({ type }) {
     persoon: 'persoon.png',
     godheid: 'persoon.png',
     concept: 'concept.png',
+    artefact: 'concept.png',
+    maand: 'concept.png',
     plek: 'plek.png',
     gebeurtenis: 'gebeurtenis.png',
     affaire: 'affaire.png',
@@ -636,6 +638,8 @@ const openEntity = (entity) => {
   if (
     entity.type === 'persoon' ||
     entity.type === 'concept' ||
+    entity.type === 'artefact' ||
+    entity.type === 'maand' ||
     entity.type === 'godheid' ||
     entity.type === 'gebeurtenis' ||
     entity.type === 'plek'

@@ -51,6 +51,8 @@ function sortTextBlocks(blocks) {
 const ENTITY_TYPES = [
   ['persoon', 'Persoon'],
   ['concept', 'Concept'],
+  ['artefact', 'Artefact'],
+  ['maand', 'Maand'],
   ['godheid', 'Godheid'],
   ['gebeurtenis', 'Gebeurtenis'],
   ['plek', 'Plek'],
