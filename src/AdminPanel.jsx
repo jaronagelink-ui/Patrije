@@ -53,6 +53,7 @@ const ENTITY_TYPES = [
   ['concept', 'Concept'],
   ['artefact', 'Artefact'],
   ['maand', 'Maand'],
+  ['feestdag', 'Feestdag'],
   ['godheid', 'Godheid'],
   ['gebeurtenis', 'Gebeurtenis'],
   ['plek', 'Plek'],
