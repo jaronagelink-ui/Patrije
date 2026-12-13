@@ -392,12 +392,11 @@ html {
     grid-template-columns: 1fr;
   }
   .genealogy-list {
-    margin-left: 0;
-    padding-left: 0 !important;
+    margin-left: 0 !important;
   }
 
 .genealogy-list-item {
-  margin-left: calc(var(--level) * 1em) !important;
+  margin-left: calc(var(--level) * 1.5em) !important;
   font-size: 0.85rem;
   }
 }
