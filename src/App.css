@@ -391,6 +391,14 @@ html {
     .institute-members-columns {
     grid-template-columns: 1fr;
   }
+    .genealogy-list {
+    margin-left: 0;
+  }
+
+  .genealogy-list-item {
+    margin-left: 0;
+    font-size: 0.85rem;
+  }
 }
 
 
@@ -1293,3 +1301,5 @@ color: #77736d !important;
     line-height: 1.7;
   }
 }
+
+
