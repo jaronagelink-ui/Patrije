@@ -391,12 +391,14 @@ html {
     .institute-members-columns {
     grid-template-columns: 1fr;
   }
-    .genealogy-list {
-    margin-left: 0;
+  .genealogy-list {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
   }
 
   .genealogy-list-item {
-    margin-left: 0;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
     font-size: 0.85rem;
   }
 }
