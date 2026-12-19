@@ -1555,30 +1555,38 @@ return (
   {entityText.map((block) => (
     <div key={block.id}>
       {block.block_type === 'genealogy_list' ? (
-        <div className="genealogy-list">
-          {block.content
-            .split('\n')
-            .filter(line => line.trim() !== '')
-            .map((line, index) => {
-              const level =
-                (line.match(/^ */)?.[0].length || 0);
+<div className="genealogy-list">
+  {block.content
+    .split('\n')
+    .map((line, index) => {
+      if (line.trim() === '') {
+        return (
+          <div
+            className="genealogy-list-spacer"
+            key={index}
+          />
+        );
+      }
 
-              return (
-                <div
-                  className="genealogy-list-item"
-                  key={index}
-style={{
-  '--level': level
-}}                >
-                  {level > 0 && (
-                    <span className="genealogy-marker">└ </span>
-                  )}
-                  {renderAffaireText(line.trim())}
-                </div>
-              );
-            })}
+      const level =
+        (line.match(/^ */)?.[0].length || 0);
+
+      return (
+        <div
+          className="genealogy-list-item"
+          key={index}
+          style={{
+            '--level': level
+          }}
+        >
+          {level > 0 && (
+            <span className="genealogy-marker">└ </span>
+          )}
+          {renderAffaireText(line.trim())}
         </div>
-      ) : block.block_type === 'bullet_list' ? (
+      );
+    })}
+</div>      ) : block.block_type === 'bullet_list' ? (
         <ul>
           {block.content
             .split('\n')

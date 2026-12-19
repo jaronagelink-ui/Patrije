@@ -1081,6 +1081,7 @@ color: #77736d !important;
 }
 
 
+
 .genealogy-list-item {
   margin-left: calc(var(--level) * 2em);
   margin-bottom: 0.1em;
@@ -1088,6 +1089,9 @@ color: #77736d !important;
 }
 
 
+.genealogy-list-spacer {
+    height: 1em;
+}
 
 /* Kaart van Patrije */
 .plateau-map {
