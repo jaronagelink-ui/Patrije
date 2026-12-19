@@ -401,7 +401,9 @@ html {
   }
 }
 
-
+.text-content {
+    white-space: pre-wrap;
+}
 
 /* CURIOSA */
 
