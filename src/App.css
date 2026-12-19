@@ -398,10 +398,10 @@ html {
 .genealogy-list-item {
   margin-left: calc(var(--level) * 1.5em) !important;
   font-size: 0.85rem;
-      white-space: pre-wrap;
-
   }
 }
+
+
 
 /* CURIOSA */
 
@@ -1075,10 +1075,10 @@ color: #77736d !important;
 
 /* Genealogische lijst op groepspagina's */
 .genealogy-list {
-  margin-left: 3em;
-  margin-top: 1.5em;
+    margin-left: 3em;
+    margin-top: 1.5em;
+    white-space: pre-wrap;
 }
-
 
 
 .genealogy-list-item {
