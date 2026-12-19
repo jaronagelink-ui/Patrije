@@ -398,11 +398,9 @@ html {
 .genealogy-list-item {
   margin-left: calc(var(--level) * 1.5em) !important;
   font-size: 0.85rem;
-  }
-}
+      white-space: pre-wrap;
 
-.text-content {
-    white-space: pre-wrap;
+  }
 }
 
 /* CURIOSA */
